@@ -1,0 +1,20 @@
+{
+  "name": "zeroclaw-claude-bridge",
+  "version": "0.1.0",
+  "description": "Bridge between ZeroClaw channels and Claude Agent SDK native loop",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "npx tsx src/index.ts",
+    "dev": "npx tsx --watch src/index.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "latest",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0"
+  }
+}

@@ -1,0 +1,50 @@
+# ZeroClaw configuration for use with Claude Agent SDK bridge.
+#
+# This config uses ZeroClaw purely as a channel multiplexer.
+# The agent loop is handled by Claude Agent SDK via the bridge.
+#
+# Copy to ~/.zeroclaw/config.toml and adjust channel tokens.
+
+# Provider: Anthropic (used by Claude Agent SDK, not ZeroClaw's loop)
+default_provider = "anthropic"
+default_model = "anthropic/claude-sonnet-4-6"
+
+# Gateway — the bridge connects here
+[gateway]
+port = 42617
+host = "127.0.0.1"
+require_pairing = false  # Set true in production + configure paired_tokens
+
+# Webhook channel — forwards incoming messages to the bridge
+[channels_config]
+cli = false  # Disable CLI channel; bridge handles interaction
+message_timeout_secs = 300
+
+# Example: Telegram channel
+# [channels_config.telegram]
+# bot_token = "YOUR_BOT_TOKEN"
+# allowed_chats = []
+
+# Example: Discord channel
+# [channels_config.discord]
+# bot_token = "YOUR_DISCORD_BOT_TOKEN"
+
+# Example: Slack channel
+# [channels_config.slack]
+# bot_token = "xoxb-YOUR-SLACK-BOT-TOKEN"
+# app_token = "xapp-YOUR-SLACK-APP-TOKEN"
+
+# Memory — available via MCP tools in the bridge
+[memory]
+backend = "sqlite"
+auto_save = true
+embedding_provider = "none"
+
+# Security — lock down since bridge handles execution
+[autonomy]
+level = "supervised"
+workspace_only = true
+
+# Agent — minimal since bridge replaces the loop
+[agent]
+max_tool_iterations = 0  # Disabled; Claude Agent SDK handles iterations
